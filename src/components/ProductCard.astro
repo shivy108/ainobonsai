@@ -1,0 +1,170 @@
+---
+export interface Props {
+  id: string;
+  name: string;
+  nameJp: string;
+  kanji: string;
+  price: number;
+  description: string;
+  style: string;
+}
+
+const { id, name, nameJp, kanji, price, description, style } = Astro.props;
+const priceFormatted = `CHF ${price}`;
+---
+
+<article class="product-card" data-id={id} data-name={name} data-price={price} data-style={style}>
+  <!-- Image placeholder area -->
+  <div class="card-image">
+    <div class="card-kanji-bg">{kanji}</div>
+    <div class="card-image-overlay"></div>
+    <div class="card-style-tag">{style}</div>
+  </div>
+
+  <!-- Card body -->
+  <div class="card-body">
+    <div class="card-names">
+      <h3 class="card-name">{name}</h3>
+      <span class="card-name-jp">{nameJp}</span>
+    </div>
+
+    <p class="card-description">{description}</p>
+
+    <div class="card-footer">
+      <span class="card-price">{priceFormatted}</span>
+      <button class="btn-primary add-to-cart-btn" data-id={id} data-name={name} data-price={price}>
+        Add to Collection
+      </button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border-gold);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    cursor: pointer;
+    will-change: transform;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(200, 169, 110, 0.7);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(200, 169, 110, 0.06);
+  }
+
+  /* Image area */
+  .card-image {
+    position: relative;
+    height: 220px;
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 50%, #0d0d0d 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-card:hover .card-image {
+    box-shadow: inset 0 0 40px rgba(192, 57, 43, 0.12);
+  }
+
+  .card-kanji-bg {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 140px;
+    font-weight: 900;
+    color: rgba(200, 169, 110, 0.06);
+    position: absolute;
+    line-height: 1;
+    transition: color 0.4s ease, transform 0.6s ease;
+    user-select: none;
+  }
+
+  .product-card:hover .card-kanji-bg {
+    color: rgba(192, 57, 43, 0.08);
+    transform: scale(1.05);
+  }
+
+  .card-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, var(--card));
+  }
+
+  .card-style-tag {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* Card body */
+  .card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+  }
+
+  .card-names {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .card-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--paper);
+    letter-spacing: 0.02em;
+  }
+
+  .card-name-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .card-description {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .card-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .add-to-cart-btn {
+    font-size: 0.65rem;
+    padding: 0.65rem 1.2rem;
+    white-space: nowrap;
+  }
+</style>

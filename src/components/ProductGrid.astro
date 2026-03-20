@@ -1,0 +1,232 @@
+---
+import ProductCard from './ProductCard.astro';
+
+const products = [
+  {
+    id: 'juniper-cascade',
+    name: 'Juniper Cascade',
+    nameJp: '杜松 懸崖',
+    kanji: '松',
+    price: 180,
+    description: 'A cascade style juniper, 12 years cultivated. Weathered trunk, sweeping branches.',
+    style: 'Cascade / Kengai',
+  },
+  {
+    id: 'maple-formal',
+    name: 'Maple Formal Upright',
+    nameJp: '楓 直幹',
+    kanji: '楓',
+    price: 240,
+    description: 'Japanese maple, autumn fire in your hands. 8 years, 45cm height.',
+    style: 'Formal Upright / Chokkan',
+  },
+  {
+    id: 'pine-forest',
+    name: 'Pine Forest Group',
+    nameJp: '松 寄せ植え',
+    kanji: '林',
+    price: 320,
+    description: 'Seven-tree pine forest planting. Each tree tells a different story.',
+    style: 'Forest / Yose-ue',
+  },
+  {
+    id: 'elm-broom',
+    name: 'Chinese Elm Broom',
+    nameJp: '欅 箒作り',
+    kanji: '欅',
+    price: 155,
+    description: 'Classical broom style. Fine ramification, autumn gold leaves.',
+    style: 'Broom / Hokidachi',
+  },
+  {
+    id: 'fukien-tea',
+    name: 'Fukien Tea',
+    nameJp: '福建茶',
+    kanji: '茶',
+    price: 120,
+    description: 'Tropical species, indoor suitable. White flowers, red berries.',
+    style: 'Informal Upright / Moyogi',
+  },
+  {
+    id: 'black-pine-literati',
+    name: 'Black Pine Literati',
+    nameJp: '黒松 文人木',
+    kanji: '文',
+    price: 280,
+    description: 'Windswept literati form. 15 years of patience made visible.',
+    style: 'Literati / Bunjin-gi',
+  },
+];
+---
+
+<section class="collection-section" id="collection">
+  <!-- Watermark -->
+  <div class="watermark collection-watermark">美</div>
+
+  <div class="container">
+    <!-- Section heading -->
+    <div class="section-header">
+      <div class="brushstroke-container" id="collection-heading">
+        <h2 class="section-title">THE COLLECTION</h2>
+        <svg class="brushstroke-svg" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            class="brushstroke-path"
+            id="collection-brush"
+            d="M0,10 C50,4 100,16 150,10 C200,4 250,16 300,10"
+          />
+        </svg>
+      </div>
+      <p class="section-subtitle">Each specimen is a living sculpture — cultivated with patience, offered with care.</p>
+    </div>
+
+    <!-- Products grid -->
+    <div class="products-grid" id="products-grid">
+      {products.map((product) => (
+        <ProductCard {...product} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .collection-section {
+    position: relative;
+    padding: 8rem 0;
+    overflow: hidden;
+  }
+
+  .collection-watermark {
+    top: 50%;
+    right: -5%;
+    transform: translateY(-50%);
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--paper);
+    letter-spacing: 0.1em;
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 500px;
+    font-weight: 300;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  @media (max-width: 1100px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 650px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .collection-section {
+      padding: 4rem 0;
+    }
+  }
+</style>
+
+<script is:inline>
+(function() {
+  // Brushstroke animation on scroll
+  const brush = document.getElementById('collection-brush');
+  const heading = document.getElementById('collection-heading');
+
+  if (brush && heading) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          brush.classList.add('animate');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    observer.observe(heading);
+  }
+
+  // GSAP scroll reveal for product cards
+  function initCardAnimations() {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+      // Fallback: just show cards
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      });
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray('.product-card').forEach((card, i) => {
+      gsap.to(card, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        delay: (i % 3) * 0.12,
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 90%',
+          toggleActions: 'play none none none',
+        },
+      });
+    });
+  }
+
+  // Add to cart buttons
+  document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.id;
+      const name = btn.dataset.name;
+      const price = parseInt(btn.dataset.price);
+
+      // Add to cart
+      let cart = [];
+      try {
+        cart = JSON.parse(localStorage.getItem('ainobonsai_cart') || '[]');
+      } catch(err) {}
+
+      // Check if already in cart
+      const existing = cart.find(item => item.id === id);
+      if (!existing) {
+        cart.push({ id, name, price });
+        localStorage.setItem('ainobonsai_cart', JSON.stringify(cart));
+        window.dispatchEvent(new CustomEvent('cart-updated', { detail: { cart } }));
+      }
+
+      // Open cart drawer
+      window.openCart && window.openCart(id, name, price);
+    });
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCardAnimations);
+  } else {
+    initCardAnimations();
+  }
+})();
+</script>

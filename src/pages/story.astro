@@ -1,0 +1,487 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Cart from '../components/Cart.astro';
+---
+
+<BaseLayout
+  title="Our Story — Aino Bonsai"
+  description="The story of Aino Bonsai. A philosophy of living art, ancient patience, and the quiet discipline of bonsai cultivation."
+>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <Nav activePage="story" />
+
+  <main class="story-main">
+    <!-- Page hero -->
+    <section class="story-hero">
+      <div class="watermark story-hero-watermark">和</div>
+      <div class="container">
+        <div class="story-hero-content">
+          <span class="story-label">Our Story</span>
+          <h1 class="story-hero-title">物語</h1>
+          <p class="story-hero-sub">The art of patience.<br/>The patience of art.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story content -->
+    <section class="story-content">
+      <div class="container">
+        <div class="story-grid">
+
+          <!-- Photo placeholder -->
+          <div class="story-image">
+            <div class="image-placeholder">
+              <span class="placeholder-kanji">盆</span>
+              <div class="placeholder-lines">
+                <div class="placeholder-line"></div>
+                <div class="placeholder-line short"></div>
+              </div>
+            </div>
+            <p class="image-caption">Aino at her garden studio, Zurich — 2019</p>
+          </div>
+
+          <!-- Story text -->
+          <div class="story-text">
+            <h2 class="story-chapter-title">The Beginning</h2>
+            <div class="story-body">
+              <p>Aino Bonsai began not in a shop, but in a small apartment in Zurich, where a single juniper sat on a windowsill and asked for attention every morning.</p>
+
+              <p>That tree — a twelve-year-old shimpaku — was a gift. It came with no instructions and a single warning: <em>it does not forgive neglect</em>. It was the best teacher Aino ever had.</p>
+
+              <p>Over the years, what began as one tree became dozens. The apartment gave way to a garden. The garden became a studio. Each bonsai in our collection has been cultivated with the same care as that first juniper — patient, deliberate, unhurried.</p>
+            </div>
+
+            <h2 class="story-chapter-title">The Philosophy</h2>
+            <div class="story-body">
+              <p>Bonsai is not about miniaturisation. It is about essence. A bonsai asks: what is the soul of this tree? And then it takes decades to answer.</p>
+
+              <p>We believe each bonsai is a conversation between the artist and nature. The artist suggests. Nature insists. The result, over time, is something neither could have made alone.</p>
+
+              <p>When you bring a bonsai into your home, you are not buying a plant. You are accepting stewardship of a living artwork — one that will outlast you if you care for it well.</p>
+            </div>
+
+            <h2 class="story-chapter-title">Our Practice</h2>
+            <div class="story-body">
+              <p>Every tree in the Aino Bonsai collection has been grown or acquired with provenance. We work only with healthy specimens, and we do not rush development for the sake of sale.</p>
+
+              <p>Each purchase includes a personal handover in Zurich, a care guide specific to your species, and the option to return for consultation. We do not sell trees we would not keep ourselves.</p>
+
+              <p>This is not a business built on volume. It is built on trust — between us, the trees, and the people who choose to live alongside them.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Philosophy callout -->
+        <div class="philosophy-block">
+          <div class="watermark philosophy-watermark">忍</div>
+          <blockquote class="philosophy-quote">
+            <span class="quote-kanji">「</span>
+            The tree does not hurry. Neither do we.
+            <span class="quote-kanji">」</span>
+          </blockquote>
+          <cite class="quote-source">— Aino, on the practice of bonsai</cite>
+        </div>
+
+        <!-- Values grid -->
+        <div class="values-grid">
+          <div class="value-item">
+            <span class="value-kanji">誠</span>
+            <h3 class="value-title">Sincerity</h3>
+            <p class="value-text">Every tree is presented honestly — its age, its history, its care requirements.</p>
+          </div>
+          <div class="value-item">
+            <span class="value-kanji">忍</span>
+            <h3 class="value-title">Patience</h3>
+            <p class="value-text">We do not rush development. Good bonsai cannot be accelerated.</p>
+          </div>
+          <div class="value-item">
+            <span class="value-kanji">美</span>
+            <h3 class="value-title">Beauty</h3>
+            <p class="value-text">Aesthetic consideration guides every pruning decision, every repot.</p>
+          </div>
+          <div class="value-item">
+            <span class="value-kanji">和</span>
+            <h3 class="value-title">Harmony</h3>
+            <p class="value-text">Between tree and artist. Between owner and living art.</p>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="story-cta">
+          <p class="cta-text">Ready to begin your collection?</p>
+          <a href="/#collection" class="btn-primary">View the Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-logo">
+            <span class="footer-kanji">盆</span>
+            <span class="footer-brand">AINO BONSAI</span>
+          </div>
+          <p class="footer-copy">© 2024 Aino Bonsai · Zurich · ainobonsai.ch</p>
+          <div class="footer-links">
+            <a href="/" class="red-line">Shop</a>
+            <a href="mailto:hello@ainobonsai.ch" class="red-line">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <Cart />
+</BaseLayout>
+
+<style>
+  .story-main {
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .story-hero {
+    position: relative;
+    padding: 14rem 0 6rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .story-hero-watermark {
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+  }
+
+  .story-hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .story-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .story-hero-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(80px, 15vw, 200px);
+    font-weight: 900;
+    color: var(--paper);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    opacity: 0.06;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .story-hero-sub {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 300;
+    color: var(--paper);
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+    padding-top: 2rem;
+  }
+
+  /* Story content */
+  .story-content {
+    padding: 6rem 0;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    margin-bottom: 6rem;
+    align-items: start;
+  }
+
+  /* Image placeholder */
+  .story-image {
+    position: sticky;
+    top: 8rem;
+  }
+
+  .image-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(145deg, #111, #1a1a1a, #0d0d0d);
+    border: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .placeholder-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 8rem;
+    color: rgba(200, 169, 110, 0.08);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .placeholder-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 60%;
+  }
+
+  .placeholder-line {
+    height: 1px;
+    background: var(--border-gold);
+    width: 100%;
+  }
+
+  .placeholder-line.short {
+    width: 60%;
+  }
+
+  .image-caption {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* Story text */
+  .story-chapter-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    margin-top: 3rem;
+    font-weight: 400;
+  }
+
+  .story-chapter-title:first-child {
+    margin-top: 0;
+  }
+
+  .story-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+  }
+
+  .story-body p {
+    font-size: 1rem;
+    color: rgba(245, 240, 232, 0.75);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .story-body em {
+    color: var(--paper);
+    font-style: italic;
+  }
+
+  /* Philosophy quote */
+  .philosophy-block {
+    position: relative;
+    text-align: center;
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6rem;
+    overflow: hidden;
+  }
+
+  .philosophy-watermark {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .philosophy-quote {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 400;
+    color: var(--paper);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .quote-kanji {
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  .quote-source {
+    display: block;
+    margin-top: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-style: normal;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Values grid */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-bottom: 6rem;
+  }
+
+  .value-item {
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .value-item:hover {
+    border-color: var(--border-gold);
+  }
+
+  .value-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    opacity: 0.4;
+    line-height: 1;
+  }
+
+  .value-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--paper);
+    font-weight: 400;
+  }
+
+  .value-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Story CTA */
+  .story-cta {
+    text-align: center;
+    padding: 4rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .cta-text {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.3rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .footer-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .footer-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--paper);
+  }
+
+  @media (max-width: 900px) {
+    .story-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .story-image {
+      position: static;
+    }
+
+    .values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

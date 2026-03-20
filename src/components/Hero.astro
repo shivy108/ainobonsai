@@ -1,0 +1,239 @@
+---
+// Hero component — full viewport, ink-wash particles, dramatic GSAP entry
+---
+
+<section class="hero" id="hero">
+  <!-- Ink particle canvas -->
+  <canvas id="ink-canvas"></canvas>
+
+  <!-- Kanji watermark -->
+  <div class="watermark hero-watermark">忍</div>
+
+  <!-- Hero content -->
+  <div class="hero-content">
+    <div class="hero-kanji" id="hero-kanji">盆栽</div>
+    <div class="hero-brand" id="hero-brand">AINO BONSAI</div>
+    <div class="hero-tagline" id="hero-tagline">Living art. Ancient patience.</div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator" id="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">SCROLL</span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  #ink-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero-watermark {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(100px, 20vw, 280px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0;
+    will-change: transform, opacity;
+    text-shadow: 0 0 80px rgba(200, 169, 110, 0.2);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(1rem, 3vw, 2rem);
+    letter-spacing: 0.4em;
+    color: var(--paper);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .hero-tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+    opacity: 0;
+    will-change: opacity;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2.5s ease-in-out infinite;
+  }
+
+  .scroll-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.3; transform: scaleY(0.6); }
+  }
+</style>
+
+<script is:inline>
+(function() {
+  // ---- INK CANVAS PARTICLES ----
+  const canvas = document.getElementById('ink-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animId;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  function spawnParticle() {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 8 + 4,
+      maxR: Math.random() * 120 + 60,
+      opacity: 0.12 + Math.random() * 0.06,
+      speed: 0.12 + Math.random() * 0.08,
+    });
+  }
+
+  // Pre-seed particles
+  for (let i = 0; i < 18; i++) {
+    spawnParticle();
+    // Randomize initial state so they're mid-life on load
+    const p = particles[i];
+    const progress = Math.random();
+    p.r = p.maxR * progress;
+    p.opacity = p.opacity * (1 - progress);
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.r += p.speed;
+
+      const progress = p.r / p.maxR;
+      const alpha = p.opacity * (1 - progress);
+
+      if (alpha <= 0.001) {
+        particles.splice(i, 1);
+        spawnParticle();
+        continue;
+      }
+
+      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      grad.addColorStop(0, `rgba(60, 20, 60, ${alpha})`);
+      grad.addColorStop(0.5, `rgba(30, 10, 40, ${alpha * 0.5})`);
+      grad.addColorStop(1, `rgba(10, 5, 20, 0)`);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    animId = requestAnimationFrame(drawParticles);
+  }
+
+  drawParticles();
+
+  // ---- GSAP HERO ENTRY ANIMATION ----
+  function initHeroAnimation() {
+    if (typeof gsap === 'undefined') return;
+
+    const tl = gsap.timeline({ delay: 0.3 });
+
+    tl.to('#hero-kanji', {
+      opacity: 1,
+      y: 0,
+      duration: 1.4,
+      ease: 'power3.out',
+      from: { y: 40 }
+    });
+
+    tl.to('#hero-brand', {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+      ease: 'power2.out',
+    }, '-=0.8');
+
+    tl.to('#hero-tagline', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+    }, '-=0.5');
+
+    tl.to('#scroll-indicator', {
+      opacity: 1,
+      duration: 0.6,
+      ease: 'power1.out',
+    }, '-=0.2');
+  }
+
+  // Wait for GSAP to load if needed
+  if (typeof gsap !== 'undefined') {
+    initHeroAnimation();
+  } else {
+    window.addEventListener('load', initHeroAnimation);
+  }
+})();
+</script>
