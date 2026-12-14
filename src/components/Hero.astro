@@ -1,13 +1,13 @@
 ---
-// Hero component — full viewport, ink-wash particles, dramatic GSAP entry
+// Hero component — full viewport, painting, dramatic GSAP entry
 ---
 
 <section class="hero" id="hero">
-  <!-- Ink particle canvas -->
-  <canvas id="ink-canvas"></canvas>
-
-  <!-- Kanji watermark -->
-  <div class="watermark hero-watermark">忍</div>
+  <picture class="hero-painting">
+    <source media="(max-aspect-ratio: 4/5)" srcset="/images/hero-phone.webp" type="image/webp" />
+    <source srcset="/images/hero-1440.webp 1440w, /images/hero-2560.webp 2560w" sizes="max(100vw, 178vh)" type="image/webp" />
+    <img src="/images/hero-1440.jpg" width="1440" height="807" alt="" fetchpriority="high" />
+  </picture>
 
   <!-- Hero content -->
   <div class="hero-content">
@@ -30,24 +30,29 @@
     height: 100vh;
     min-height: 600px;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
+    padding-bottom: clamp(7rem, 15vh, 10rem);
     overflow: hidden;
     background: var(--ink);
   }
 
-  #ink-canvas {
+  .hero-painting img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none;
+    object-fit: cover;
+    object-position: 50% 30%;
   }
 
-  .hero-watermark {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+  .hero-painting::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(10, 10, 10, 0.75), transparent 24%),
+      linear-gradient(to top, var(--ink), rgba(10, 10, 10, 0.6) 30%, transparent 50%);
   }
 
   .hero-content {
@@ -57,18 +62,18 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .hero-kanji {
     font-family: 'Noto Serif JP', serif;
-    font-size: clamp(100px, 20vw, 280px);
+    font-size: clamp(76px, min(11vw, 17vh), 160px);
     font-weight: 900;
     color: var(--gold);
     line-height: 1;
     opacity: 0;
     will-change: transform, opacity;
-    text-shadow: 0 0 80px rgba(200, 169, 110, 0.2);
+    text-shadow: 0 4px 40px rgba(10, 10, 10, 0.7);
     letter-spacing: -0.02em;
   }
 
@@ -84,8 +89,9 @@
   .hero-tagline {
     font-family: 'Inter', sans-serif;
     font-size: clamp(0.85rem, 1.5vw, 1.1rem);
-    color: var(--muted);
-    font-weight: 300;
+    color: var(--paper);
+    font-weight: 400;
+    text-shadow: 0 1px 12px rgba(10, 10, 10, 0.9);
     letter-spacing: 0.08em;
     opacity: 0;
     will-change: transform, opacity;
@@ -94,7 +100,7 @@
   /* Scroll indicator */
   .scroll-indicator {
     position: absolute;
-    bottom: 2.5rem;
+    bottom: 1.25rem;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -108,7 +114,7 @@
 
   .scroll-line {
     width: 1px;
-    height: 60px;
+    height: 40px;
     background: linear-gradient(to bottom, var(--gold), transparent);
     animation: scrollPulse 2.5s ease-in-out infinite;
   }
@@ -117,7 +123,7 @@
     font-family: 'Space Mono', monospace;
     font-size: 0.6rem;
     letter-spacing: 0.3em;
-    color: var(--muted);
+    color: var(--paper);
   }
 
   @keyframes scrollPulse {
@@ -128,72 +134,6 @@
 
 <script is:inline>
 (function() {
-  // ---- INK CANVAS PARTICLES ----
-  const canvas = document.getElementById('ink-canvas');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  let animId;
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-
-  function spawnParticle() {
-    particles.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 8 + 4,
-      maxR: Math.random() * 120 + 60,
-      opacity: 0.12 + Math.random() * 0.06,
-      speed: 0.12 + Math.random() * 0.08,
-    });
-  }
-
-  // Pre-seed particles
-  for (let i = 0; i < 18; i++) {
-    spawnParticle();
-    // Randomize initial state so they're mid-life on load
-    const p = particles[i];
-    const progress = Math.random();
-    p.r = p.maxR * progress;
-    p.opacity = p.opacity * (1 - progress);
-  }
-
-  function drawParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.r += p.speed;
-
-      const progress = p.r / p.maxR;
-      const alpha = p.opacity * (1 - progress);
-
-      if (alpha <= 0.001) {
-        particles.splice(i, 1);
-        spawnParticle();
-        continue;
-      }
-
-      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-      grad.addColorStop(0, `rgba(60, 20, 60, ${alpha})`);
-      grad.addColorStop(0.5, `rgba(30, 10, 40, ${alpha * 0.5})`);
-      grad.addColorStop(1, `rgba(10, 5, 20, 0)`);
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
-    }
-
-    animId = requestAnimationFrame(drawParticles);
-  }
-
-  drawParticles();
-
   // ---- GSAP HERO ENTRY ANIMATION ----
   function initHeroAnimation() {
     if (typeof gsap === 'undefined') return;
